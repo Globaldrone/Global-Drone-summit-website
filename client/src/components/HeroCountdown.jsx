@@ -58,15 +58,21 @@ export default function HeroCountdown() {
 
   return (
     <div className="flex gap-3 md:gap-5">
-      {units.map((unit) => (
+      {units.map((unit, index) => (
         <div
           key={unit.label}
-          className="glass-card hud-corner flex flex-col items-center justify-center w-16 md:w-20 h-16 md:h-20 rounded-sm"
+          className="glass-card hud-corner flex flex-col items-center justify-center w-16 md:w-20 h-16 md:h-20 rounded-sm relative overflow-hidden"
+          style={{
+            animationDelay: `${index * 100}ms`
+          }}
         >
-          <span className="font-space-mono text-xl md:text-2xl font-bold text-cyber-cyan">
+          {/* Animated border glow */}
+          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyber-cyan/20 to-transparent opacity-0 hover:opacity-100 transition-opacity duration-300" />
+          
+          <span className="font-space-mono text-xl md:text-2xl font-bold text-cyber-cyan relative z-10">
             {mounted ? String(unit.value).padStart(2, '0') : '00'}
           </span>
-          <span className="font-rajdhani text-[10px] uppercase tracking-widest text-steel-gray">
+          <span className="font-rajdhani text-[10px] uppercase tracking-widest text-steel-gray relative z-10">
             {unit.label}
           </span>
         </div>

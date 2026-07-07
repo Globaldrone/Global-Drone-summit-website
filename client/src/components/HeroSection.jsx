@@ -8,6 +8,7 @@ import HeroParticles from './HeroParticles';
 import MagneticButton from './MagneticButton';
 import { PlayCircle, ArrowRight, Handshake } from 'lucide-react';
 
+// Dynamic imports for 3D components
 const GlobeBackground = dynamic(() => import('./GlobeBackground'), { ssr: false });
 const DroneHero = dynamic(() => import('./DroneHero'), { ssr: false });
 
@@ -22,15 +23,39 @@ const liveStats = [
 export default function HeroSection() {
   return (
     <section className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden px-4 pt-24">
-      {/* Ambient background: stars, dust, light streaks */}
+      
+      {/* ════════════════════════════════════════════════════════════════
+          LAYER 1: Stars & Particles
+      ════════════════════════════════════════════════════════════════ */}
       <HeroParticles />
 
-      {/* Radial glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(0,139,255,0.15),transparent_60%)]" />
+      {/* ════════════════════════════════════════════════════════════════
+          LAYER 2: Radial Glow
+      ════════════════════════════════════════════════════════════════ */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_65%_45%,rgba(0,139,255,0.06),transparent_50%)] z-0" />
 
-      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
-        {/* Left column: title + copy */}
-        <div className="text-left">
+      {/* ════════════════════════════════════════════════════════════════
+          LAYER 3: Globe Background (20-30% opacity, behind drone)
+      ════════════════════════════════════════════════════════════════ */}
+      <div className="absolute inset-0 z-0 pointer-events-none">
+        <div 
+          className="absolute right-0 top-1/2 -translate-y-1/2 w-[60%] h-[80%]"
+          style={{ opacity: 0.22 }}
+        >
+          <GlobeBackground className="w-full h-full" />
+        </div>
+      </div>
+
+      {/* ════════════════════════════════════════════════════════════════
+          MAIN CONTENT GRID
+      ════════════════════════════════════════════════════════════════ */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-6 items-center">
+        
+        {/* ══════════════════════════════════════════════════════════════
+            LEFT: Text Content
+        ══════════════════════════════════════════════════════════════ */}
+        <div className="text-left relative z-10">
+          {/* Status Badge */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -43,6 +68,7 @@ export default function HeroSection() {
             </span>
           </motion.div>
 
+          {/* Headline */}
           <motion.h1
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
@@ -54,6 +80,7 @@ export default function HeroSection() {
             <span className="gradient-text">SUMMIT 2026</span>
           </motion.h1>
 
+          {/* Subtitle */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -63,6 +90,7 @@ export default function HeroSection() {
             Shaping the Future of Autonomous Aviation
           </motion.p>
 
+          {/* Description */}
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -74,6 +102,7 @@ export default function HeroSection() {
             leaders to shape the future of drone technology.
           </motion.p>
 
+          {/* CTA Buttons */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -95,6 +124,7 @@ export default function HeroSection() {
             </MagneticButton>
           </motion.div>
 
+          {/* Event Date & Countdown */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
@@ -108,28 +138,30 @@ export default function HeroSection() {
           </motion.div>
         </div>
 
-        {/* Right column: globe behind, interactive drone in front */}
+        {/* ══════════════════════════════════════════════════════════════
+            RIGHT: 3D Drone Viewer (Interactive)
+        ══════════════════════════════════════════════════════════════ */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.9 }}
+          initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 1, delay: 0.2 }}
-          className="relative w-full h-[420px] md:h-[560px]"
+          transition={{ duration: 1.2, delay: 0.3 }}
+          className="relative w-full h-[420px] md:h-[500px] lg:h-[560px] z-20"
         >
-          <div className="absolute inset-0 opacity-60 pointer-events-none">
-            <GlobeBackground className="w-full h-full" />
-          </div>
-          <div className="absolute inset-0">
-            <DroneHero className="w-full h-full" scale={2.6} />
+          {/* Viewer container with subtle border */}
+          <div className="absolute inset-0 rounded-lg border border-cyber-cyan/10 overflow-hidden">
+            <DroneHero className="w-full h-full" />
           </div>
         </motion.div>
       </div>
 
-      {/* Live stats bar */}
+      {/* ════════════════════════════════════════════════════════════════
+          LIVE STATS BAR
+      ════════════════════════════════════════════════════════════════ */}
       <motion.div
         initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.8, delay: 0.8 }}
-        className="relative z-10 w-full max-w-6xl mx-auto mt-16 mb-8"
+        className="relative z-10 w-full max-w-6xl mx-auto mt-12 mb-8"
       >
         <div className="glass grid grid-cols-2 md:grid-cols-5 gap-px rounded-sm overflow-hidden">
           {liveStats.map((stat) => (
@@ -148,7 +180,9 @@ export default function HeroSection() {
         </div>
       </motion.div>
 
-      {/* Scroll cue */}
+      {/* ════════════════════════════════════════════════════════════════
+          SCROLL CUE
+      ════════════════════════════════════════════════════════════════ */}
       <motion.div
         animate={{ y: [0, 8, 0] }}
         transition={{ duration: 2, repeat: Infinity }}
